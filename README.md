@@ -48,20 +48,6 @@ Libraries used:
 
 •	math.h - for performing essential mathematical operations, such as calculating RMS values, averages, and filtering raw accelerometer data to identify vibration magnitude.
 
-### Server Implementation
-
-A lightweight Python Flask server:
-
-•	Receives HTTP alerts
-
-•	Logs events to file
-
-•	Sends Telegram notifications
-
-•	Maintains event history
-
-•	Enables scalable integration with dashboards or cloud systems.
-
 ### Results & Observations
 
 •	GPS provides reliable outdoor speed/location.
