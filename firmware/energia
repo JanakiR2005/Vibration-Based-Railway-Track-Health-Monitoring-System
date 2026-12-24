@@ -7,8 +7,8 @@
 #include <math.h>
 
 // ===== CONFIG =====
-char ssid[] = "Mi 10T";
-char pass[] = "januisgoat";
+char ssid[] = "YOUR_WIFI_NAME";
+char pass[] = "YOUR_WIFI_PASSWORD";
 
 const char* server_base = "192.168.43.41"; // forwarder PC IP
 const uint16_t server_port = 5000;
