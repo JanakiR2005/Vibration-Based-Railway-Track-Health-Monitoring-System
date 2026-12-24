@@ -1,6 +1,6 @@
 # Railway Vibration Monitoring System
 
-Developed as the course project for Embedded System Design (BECE403E), a discipline elective we took in the fifth semester of my B.Tech in Electronics and Communication Engineering at VIT Chennai.
+Developed as the course project for Embedded System Design (BECE403E), a discipline elective we took in the fifth semester (between July 2025 to Dec 2025) of my B.Tech in Electronics and Communication Engineering at VIT Chennai.
 
 A prototype that measures vibration with an accelerometer, tags readings with GPS location and sends a Telegram alert over Wi-Fi when a threshold is crossed. Built on the TI CC3200 LaunchPad (ARM Cortex-M4 with integrated Wi-Fi).
 
@@ -77,3 +77,13 @@ On Windows PowerShell, use `$env:TELEGRAM_BOT_TOKEN="your-bot-token"` and the sa
 - Add overspeed detection using GPS speed
 - Store the log on an SD card
 - Calibrate the accelerometer
+
+## Team and Contributions
+
+We planned, integrated and tested the system together, with each member focusing on one area:
+
+| Member | Main focus |
+|---|---|
+| **Janaki R** | Software: CC3200 firmware for accelerometer and GPS reading, event logging, threshold detection and Wi-Fi alerts |
+| **V Shreya** | Hardware: circuit connections and assembly, with Sameeksha Ramesh |
+| **Sameeksha Ramesh** | Hardware: circuit connections and assembly, with V Shreya |
