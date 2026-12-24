@@ -1,4 +1,4 @@
-# forwarder.py
+# alert.py: receives alerts from the CC3200, logs them and forwards them to Telegram
 # pip install flask requests
 from flask import Flask, request
 from datetime import datetime, timezone, timedelta
@@ -8,7 +8,7 @@ import requests
 app = Flask(__name__)
 LOGFILE = "events.log"
 
-# === CONFIG - SET THESE ===
+# === CONFIG - set these as environment variables, never in this file ===
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "")
 # ==========================
@@ -35,7 +35,8 @@ def send_telegram(text):
     except Exception as e:
         print("Telegram send error:", e)
         return None
-      @app.route("/notify", methods=["GET"])
+
+@app.route("/notify", methods=["GET"])
 def notify():
     value = request.args.get("value", "")
     t = request.args.get("t", "")
