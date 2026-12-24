@@ -9,8 +9,8 @@ app = Flask(__name__)
 LOGFILE = "events.log"
 
 # === CONFIG - SET THESE ===
-TELEGRAM_BOT_TOKEN = "8089785003:AAF4XH3yBBO3pAVtasUMxXfTHXRMBfRxnjo"   # e.g. "123456789:ABCdefGhIJK_lmnopQRstuV"
-TELEGRAM_CHAT_ID   = "8212541315"   # chat id (user or group) to receive the message, as string or int
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "")
 # ==========================
 
 def ist_now_iso():
