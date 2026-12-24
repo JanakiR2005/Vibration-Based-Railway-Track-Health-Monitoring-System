@@ -1,61 +1,77 @@
-# Vibration-Based-Railway-Track-Health-Monitoring-System
+# Railway Vibration Monitoring System
 
-### Overview
+A prototype that measures vibration with an accelerometer, tags readings with GPS location and sends a Telegram alert over Wi-Fi when a threshold is crossed. Built on the TI CC3200 LaunchPad (ARM Cortex-M4 with integrated Wi-Fi).
 
-This project implements a real-time railway safety monitoring system using the TI CC3200 Wi-Fi-enabled microcontroller. The system detects over-speeding and abnormal vibration using an accelerometer and GPS module, sends instant Wi-Fi alerts, and logs all data to an SD card acting as a blackbox recorder.
+## How it works
 
-### System Components
+1. The CC3200 reads three analog accelerometer axes every 5 seconds and calculates the overall magnitude.
+2. It reads the latest position from the GPS module.
+3. Each reading is stored in a 200-entry log in RAM. When the log is full, the oldest entry is overwritten.
+4. If the magnitude crosses the threshold, the board sends an HTTP request to a Python server, at most once every 30 seconds.
+5. The server writes the event to `events.log` and forwards it to Telegram, with a map link if a GPS position is available.
 
-•	TI CC3200 LaunchPad – ARM Cortex-M4 with integrated Wi-Fi
+```mermaid
+flowchart LR
+    A[Accelerometer] --> C[CC3200]
+    G[GPS module] --> C
+    C --> L[RAM log]
+    C -->|HTTP over Wi-Fi| S[Flask server]
+    S --> F[events.log]
+    S --> T[Telegram alert]
+```
 
-•	Accelerometer – Vibration and motion sensing
+## Hardware
 
-•	NEO-6M GPS Module – Speed and location tracking
+- TI CC3200 LaunchPad
+- Analog 3-axis accelerometer (X: pin 60, Y: pin 59, Z: pin 58)
+- NEO-6M GPS module (UART, 9600 baud)
 
-•	SD Card Module – Local event logging
+## Project structure
 
-•	Python Flask Server – Alert reception and logging
+```text
+firmware/railway_monitor.ino   CC3200 firmware (Energia, C/C++)
+server/alert.py                Flask server and Telegram forwarding
+```
 
-### Working Principle
+## Running it
 
-•	Start the system and initialize all sensors, Wi-Fi, and SD card modules. 
+**Server**
 
-•	Read sensor values from accelerometer and piezo sensors. 
+```bash
+pip install flask requests
+export TELEGRAM_BOT_TOKEN="your-bot-token"
+export TELEGRAM_CHAT_ID="your-chat-id"
+python server/alert.py
+```
 
-•	Acquire GPS data (speed, latitude, longitude). 
+On Windows PowerShell, use `$env:TELEGRAM_BOT_TOKEN="your-bot-token"` and the same form for the chat ID. Recorded events can be viewed at `http://localhost:5000/logs`.
 
-•	Check conditions: 
-•	If speed > threshold → set overspeed_flag = true. 
-•	If vibration > threshold → set vibration_flag = true. 
+**Firmware**
 
-•	If either flag is true: 
-•	Prepare alert message with all details. 
-•	Send alert to remote server via Wi-Fi. 
-•	Log data with timestamp into the SD card. 
+1. Open `firmware/railway_monitor.ino` in Energia.
+2. Set the Wi-Fi name, Wi-Fi password and server IP address at the top of the file. Do not commit your real values.
+3. Select the CC3200 LaunchPad and upload.
 
-•	If both conditions are normal: 
-•	Continue logging routine readings for reference.
+**Serial commands (115200 baud)**
 
-### Firmware Implementation
+| Key | Action |
+|---|---|
+| `d` | Print the log |
+| `c` | Clear the log |
+| `s` | Send the whole log to the server again |
+| `p` | Print the last GPS position |
 
-Developed using Energia (C/C++).
+## Current limitations
 
-Libraries used:
+- The log is held in RAM, so it is lost when the board loses power. SD card storage is not implemented in this code.
+- Overspeed detection is not implemented. Only vibration triggers an alert.
+- One reading every 5 seconds is enough to demonstrate the alert path, but too slow to analyse track vibration.
+- The accelerometer scaling and threshold have not been calibrated.
+- Alerts are sent over plain HTTP without authentication, so the server should only run on a trusted local network.
 
-•	WiFi.h -  for establishing and managing Wi-Fi connections between the CC3200 and a wireless network. 
+## Future work
 
-•	WiFiClient.h -  for creating a client instance that can send alert messages and data packets to a remote server or cloud platform using standard protocols such as HTTP or TCP. 
-
-•	math.h - for performing essential mathematical operations, such as calculating RMS values, averages, and filtering raw accelerometer data to identify vibration magnitude.
-
-### Results & Observations
-
-•	GPS provides reliable outdoor speed/location.
-
-•	CC3200 handles concurrent tasks without performance degradation.
-
-•	Alerts are transmitted instantly on threshold violation.
-
-•	SD card logging ensures data persistence during network failure.
-
-The system demonstrates reliable real-time monitoring suitable for railway safety applications.
+- Sample at a much higher rate and use RMS or frequency analysis
+- Add overspeed detection using GPS speed
+- Store the log on an SD card
+- Calibrate the accelerometer
