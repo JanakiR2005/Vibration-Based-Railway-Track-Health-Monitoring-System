@@ -1,5 +1,7 @@
 # Railway Vibration Monitoring System
 
+Developed as a team project for Embedded System Design (BECE403E), a fifth-semester discipline elective in the B.Tech Electronics and Communication Engineering programme at VIT Chennai.
+
 A prototype that measures vibration with an accelerometer, tags readings with GPS location and sends a Telegram alert over Wi-Fi when a threshold is crossed. Built on the TI CC3200 LaunchPad (ARM Cortex-M4 with integrated Wi-Fi).
 
 ## How it works
